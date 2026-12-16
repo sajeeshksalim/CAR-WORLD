@@ -1,0 +1,164 @@
+package com.sajeesh.carworld
+
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.sajeesh.carworld.ui.BodyScreen
+import com.sajeesh.carworld.ui.BrandScreen
+import com.sajeesh.carworld.ui.CarWorldTheme
+import com.sajeesh.carworld.ui.DetailScreen
+import com.sajeesh.carworld.ui.EmiScreen
+import com.sajeesh.carworld.ui.HomeScreen
+import com.sajeesh.carworld.ui.LocalAccent
+import com.sajeesh.carworld.ui.SearchScreen
+import com.sajeesh.carworld.ui.SettingsScreen
+import com.sajeesh.carworld.ui.TextMid
+import com.sajeesh.carworld.ui.glass
+import com.sajeesh.carworld.ui.wallpaperById
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        setContent {
+            val vm: AppVm = viewModel()
+            CarWorldTheme(wallpaperById(vm.wallpaperId)) { App(vm) }
+        }
+    }
+}
+
+private data class Tab(val route: String, val label: String, val icon: ImageVector)
+
+private val TABS = listOf(
+    Tab("home", "Home", Icons.Filled.Home),
+    Tab("search", "Search", Icons.Filled.Search),
+    Tab("emi?price=0", "EMI", Icons.Filled.Calculate),
+    Tab("settings", "Settings", Icons.Filled.Settings),
+)
+
+@Composable
+private fun App(vm: AppVm) {
+    if (vm.loading) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = LocalAccent.current)
+        }
+        return
+    }
+    val nav = rememberNavController()
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route ?: "home"
+    val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "settings"
+    val bottomPad = PaddingValues(bottom = 96.dp)
+    val db = vm.db
+
+    Box(Modifier.fillMaxSize()) {
+        NavHost(
+            nav, startDestination = "home",
+            enterTransition = { fadeIn() }, exitTransition = { fadeOut() },
+            popEnterTransition = { fadeIn() }, popExitTransition = { fadeOut() },
+        ) {
+            composable("home") {
+                HomeScreen(
+                    db, bottomPad,
+                    onSearch = { nav.navigateTab("search") },
+                    onBody = { nav.navigate("body/" + Uri.encode(it)) },
+                    onBrand = { nav.navigate("brand/$it") },
+                )
+            }
+            composable("search") { SearchScreen(db, vm.filters, bottomPad) { nav.navigate("car/$it") } }
+            composable(
+                "emi?price={price}",
+                arguments = listOf(navArgument("price") { type = NavType.IntType; defaultValue = 0 }),
+            ) { e -> EmiScreen(e.arguments?.getInt("price") ?: 0, bottomPad) }
+            composable("settings") { SettingsScreen(vm, bottomPad) }
+            composable("brand/{id}") { e ->
+                BrandScreen(db, e.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) { nav.navigate("car/$it") }
+            }
+            composable("body/{name}") { e ->
+                BodyScreen(db, e.arguments?.getString("name") ?: "", onBack = { nav.popBackStack() }) { nav.navigate("car/$it") }
+            }
+            composable("car/{id}") { e ->
+                DetailScreen(
+                    db, e.arguments?.getString("id") ?: "",
+                    onBack = { nav.popBackStack() },
+                    onEmi = { price -> nav.navigate("emi?price=$price") },
+                    onBrand = { nav.navigate("brand/$it") },
+                )
+            }
+        }
+        if (topLevel) {
+            GlassBottomBar(route, Modifier.align(Alignment.BottomCenter)) { nav.navigateTab(it) }
+        }
+    }
+}
+
+private fun NavHostController.navigateTab(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+@Composable
+private fun GlassBottomBar(current: String, modifier: Modifier, onTab: (String) -> Unit) {
+    val accent = LocalAccent.current
+    Row(
+        modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp).fillMaxWidth()
+            .glass(RoundedCornerShape(30.dp), strong = true).padding(6.dp),
+    ) {
+        TABS.forEach { tab ->
+            val selected = current.substringBefore("?") == tab.route.substringBefore("?")
+            Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(24.dp))
+                    .then(if (selected) Modifier.background(accent.copy(alpha = 0.22f)) else Modifier)
+                    .clickable { onTab(tab.route) }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(tab.icon, tab.label, tint = if (selected) accent else TextMid)
+                Text(tab.label, style = MaterialTheme.typography.labelMedium, color = if (selected) accent else TextMid)
+            }
+        }
+    }
+}
