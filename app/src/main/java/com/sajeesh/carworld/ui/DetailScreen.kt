@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.EventSeat
@@ -40,6 +41,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,6 +62,7 @@ import com.sajeesh.carworld.data.flagOf
 @Composable
 fun DetailScreen(
     db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> Unit, onBrand: (String) -> Unit, onLights: () -> Unit,
+    inCompare: Boolean, onToggleCompare: () -> Boolean, onOpenCompare: () -> Unit,
 ) {
     val car = db.carMap[carId] ?: return
     val brand = db.brandOf(car)
@@ -122,6 +128,17 @@ fun DetailScreen(
                 }
             }
 
+            Spacer(Modifier.height(10.dp))
+            var compareMsg by remember { mutableStateOf<String?>(null) }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ActionButton(
+                    if (inCompare) "✓ In compare" else "Add to compare",
+                    Icons.Filled.CompareArrows, Modifier.weight(1f),
+                ) { compareMsg = if (onToggleCompare()) null else "You can compare up to 3 cars — remove one first" }
+                if (inCompare) ActionButton("Open compare", Icons.AutoMirrored.Filled.OpenInNew, Modifier.weight(1f), onOpenCompare)
+            }
+            compareMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Warn, modifier = Modifier.padding(top = 6.dp)) }
+
             SectionTitle("Specifications")
             val specs = listOf(
                 Triple(Icons.Filled.Settings, "Engine", car.engine),
@@ -171,7 +188,7 @@ fun DetailScreen(
                 "Prices and specs are approximate (data of ${db.updated}) and vary by trim and dealer offers. " +
                     "Always confirm with the dealer before buying.",
                 style = MaterialTheme.typography.bodySmall, color = TextLow,
-                modifier = Modifier.padding(top = 18.dp, bottom = 24.dp),
+                modifier = Modifier.padding(top = 18.dp, bottom = 80.dp),
             )
             Spacer(Modifier.navigationBarsPadding())
         }

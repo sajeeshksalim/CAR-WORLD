@@ -44,7 +44,7 @@ fun BrandScreen(db: CarDb, brandId: String, onBack: () -> Unit, onCar: (String) 
         ScreenHeader(brand.nameWithCountry, "${cars.size} models", onBack)
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 90.dp),
         ) {
             item {
                 GlassCard(Modifier.fillMaxWidth(), strong = true) {
@@ -106,7 +106,7 @@ fun BodyScreen(db: CarDb, body: String, onBack: () -> Unit, onCar: (String) -> U
         }
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 90.dp),
         ) {
             items(list, key = { it.id }) { car -> CarRow(db, car) { onCar(car.id) } }
             item { Spacer(Modifier.navigationBarsPadding()) }

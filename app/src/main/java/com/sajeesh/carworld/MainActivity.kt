@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -33,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -46,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.sajeesh.carworld.ui.BodyScreen
 import com.sajeesh.carworld.ui.BrandScreen
+import com.sajeesh.carworld.ui.CompareScreen
 import com.sajeesh.carworld.ui.CarWorldTheme
 import com.sajeesh.carworld.ui.DetailScreen
 import com.sajeesh.carworld.ui.EmiScreen
@@ -91,7 +96,7 @@ private fun App(vm: AppVm) {
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "home"
     val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "settings" || route == "lights"
-    val bottomPad = PaddingValues(bottom = 96.dp)
+    val bottomPad = PaddingValues(bottom = if (vm.compare.isNotEmpty()) 150.dp else 96.dp)
     val db = vm.db
 
     Box(Modifier.fillMaxSize()) {
@@ -115,6 +120,7 @@ private fun App(vm: AppVm) {
             ) { e -> EmiScreen(e.arguments?.getInt("price") ?: 0, bottomPad) }
             composable("settings") { SettingsScreen(vm, bottomPad) }
             composable("lights") { WarningLightsScreen(db, bottomPad) }
+            composable("compare") { CompareScreen(vm, onBack = { nav.popBackStack() }) { nav.navigate("car/$it") } }
             composable("brand/{id}") { e ->
                 BrandScreen(db, e.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) { nav.navigate("car/$it") }
             }
@@ -128,8 +134,18 @@ private fun App(vm: AppVm) {
                     onEmi = { price -> nav.navigate("emi?price=$price") },
                     onBrand = { nav.navigate("brand/$it") },
                     onLights = { nav.navigateTab("lights") },
+                    inCompare = (e.arguments?.getString("id") ?: "") in vm.compare,
+                    onToggleCompare = { vm.toggleCompare(e.arguments?.getString("id") ?: "") },
+                    onOpenCompare = { nav.navigate("compare") { launchSingleTop = true } },
                 )
             }
+        }
+        if (vm.compare.isNotEmpty() && route != "compare") {
+            ComparePill(
+                vm.compare.size,
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
+                    .padding(bottom = if (topLevel) 92.dp else 16.dp),
+            ) { nav.navigate("compare") { launchSingleTop = true } }
         }
         if (topLevel) {
             GlassBottomBar(route, Modifier.align(Alignment.BottomCenter)) { nav.navigateTab(it) }
@@ -142,6 +158,20 @@ private fun NavHostController.navigateTab(route: String) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+}
+
+@Composable
+private fun ComparePill(count: Int, modifier: Modifier, onClick: () -> Unit) {
+    val accent = LocalAccent.current
+    Row(
+        modifier.clip(RoundedCornerShape(50)).background(accent).clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.CompareArrows, null, tint = Color(0xFF15151F))
+        Spacer(Modifier.width(8.dp))
+        Text("Compare $count ${if (count == 1) "car" else "cars"}", style = MaterialTheme.typography.labelLarge, color = Color(0xFF15151F))
     }
 }
 

@@ -46,6 +46,8 @@ class FilterState {
     }
 }
 
+const val MAX_COMPARE = 3
+
 val STATUS_OPTIONS = listOf("All", "New", "Discontinued")
 
 val ENGINE_BANDS = listOf("Any", "Up to 1.6L", "1.7–2.5L", "2.6–3.5L", "Above 3.5L", "Electric")
@@ -96,6 +98,24 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     var lastCheck by mutableStateOf(prefs.getLong("lastCheck", 0L)); private set
 
     val filters = FilterState()
+
+    /** Cars picked for side-by-side comparison (max 3), remembered between app launches. */
+    val compare = mutableStateListOf<String>().apply {
+        addAll((prefs.getString("compare", "") ?: "").split(",").filter { it.isNotBlank() }.take(MAX_COMPARE))
+    }
+
+    fun toggleCompare(id: String): Boolean {
+        if (id in compare) compare.remove(id)
+        else if (compare.size < MAX_COMPARE) compare.add(id)
+        else return false
+        prefs.edit().putString("compare", compare.joinToString(",")).apply()
+        return true
+    }
+
+    fun clearCompare() {
+        compare.clear()
+        prefs.edit().putString("compare", "").apply()
+    }
 
     init {
         viewModelScope.launch {
