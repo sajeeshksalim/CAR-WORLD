@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -138,6 +139,25 @@ fun DetailScreen(
                 if (inCompare) ActionButton("Open compare", Icons.AutoMirrored.Filled.OpenInNew, Modifier.weight(1f), onOpenCompare)
             }
             compareMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Warn, modifier = Modifier.padding(top = 6.dp)) }
+
+            if (car.trims.isNotEmpty()) {
+                SectionTitle("Trims / variants")
+                GlassCard(Modifier.fillMaxWidth()) {
+                    car.trims.forEachIndexed { i, t ->
+                        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(t.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                if (t.note.isNotBlank()) Text(t.note, style = MaterialTheme.typography.bodySmall, color = TextMid)
+                            }
+                            if (t.price > 0) Text(
+                                (if (car.used) "from " else "") + shortSar(t.price),
+                                style = MaterialTheme.typography.titleSmall, color = LocalAccent.current,
+                            )
+                        }
+                        if (i < car.trims.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+                    }
+                }
+            }
 
             SectionTitle("Specifications")
             val specs = listOf(

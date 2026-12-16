@@ -19,6 +19,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AirportShuttle
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.CarRental
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.DirectionsCarFilled
@@ -33,11 +35,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +51,11 @@ import com.sajeesh.carworld.data.Car
 import com.sajeesh.carworld.data.CarDb
 import java.text.NumberFormat
 import java.util.Locale
+
+/** Lets any car row add/remove the car from the compare list. */
+class CompareCtl(val ids: List<String>, val toggle: (String) -> Boolean)
+
+val LocalCompare = compositionLocalOf<CompareCtl?> { null }
 
 fun bodyIcon(body: String): ImageVector = when (body) {
     "Sedan" -> Icons.Filled.DirectionsCar
@@ -199,6 +209,27 @@ fun CarRow(db: CarDb, car: Car, showBrand: Boolean = true, onClick: () -> Unit) 
                 Text(shortSar(car.priceMin) + "+", style = MaterialTheme.typography.titleSmall, color = LocalAccent.current)
                 if (car.used) Text("used · ${car.years}", style = MaterialTheme.typography.labelSmall, color = Warn)
                 else if (car.estimated) Text("estimate", style = MaterialTheme.typography.labelSmall, color = TextLow)
+            }
+            val ctl = LocalCompare.current
+            if (ctl != null) {
+                val context = LocalContext.current
+                val inList = car.id in ctl.ids
+                val a = LocalAccent.current
+                Spacer(Modifier.width(10.dp))
+                Box(
+                    Modifier.size(38.dp)
+                        .then(if (inList) Modifier.background(a, CircleShape) else Modifier.glass(CircleShape))
+                        .clickable {
+                            if (!ctl.toggle(car.id)) Toast.makeText(context, "You can compare up to 3 cars", Toast.LENGTH_SHORT).show()
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        if (inList) Icons.Filled.Check else Icons.Filled.CompareArrows,
+                        if (inList) "Remove from compare" else "Add to compare",
+                        tint = if (inList) Color(0xFF15151F) else TextHigh, modifier = Modifier.size(20.dp),
+                    )
+                }
             }
         }
     }

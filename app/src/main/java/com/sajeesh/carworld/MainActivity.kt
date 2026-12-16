@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,8 @@ import com.sajeesh.carworld.ui.BodyScreen
 import com.sajeesh.carworld.ui.BrandScreen
 import com.sajeesh.carworld.ui.CompareScreen
 import com.sajeesh.carworld.ui.CarWorldTheme
+import com.sajeesh.carworld.ui.CompareCtl
+import com.sajeesh.carworld.ui.LocalCompare
 import com.sajeesh.carworld.ui.DetailScreen
 import com.sajeesh.carworld.ui.EmiScreen
 import com.sajeesh.carworld.ui.HomeScreen
@@ -79,9 +82,9 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 private val TABS = listOf(
     Tab("home", "Home", Icons.Filled.Home),
     Tab("search", "Search", Icons.Filled.Search),
-    Tab("emi?price=0", "EMI", Icons.Filled.Calculate),
+    Tab("compare", "Compare", Icons.Filled.CompareArrows),
     Tab("lights", "Warnings", Icons.Filled.Warning),
-    Tab("settings", "Settings", Icons.Filled.Settings),
+    Tab("emi?price=0", "EMI", Icons.Filled.Calculate),
 )
 
 @Composable
@@ -95,10 +98,12 @@ private fun App(vm: AppVm) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "home"
-    val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "settings" || route == "lights"
-    val bottomPad = PaddingValues(bottom = if (vm.compare.isNotEmpty()) 150.dp else 96.dp)
+    val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "compare" || route == "lights"
+    val bottomPad = PaddingValues(bottom = 96.dp)
     val db = vm.db
 
+    val compareCtl = CompareCtl(vm.compare.toList()) { vm.toggleCompare(it) }
+    CompositionLocalProvider(LocalCompare provides compareCtl) {
     Box(Modifier.fillMaxSize()) {
         NavHost(
             nav, startDestination = "home",
@@ -111,6 +116,7 @@ private fun App(vm: AppVm) {
                     onSearch = { nav.navigateTab("search") },
                     onBody = { nav.navigate("body/" + Uri.encode(it)) },
                     onBrand = { nav.navigate("brand/$it") },
+                    onSettings = { nav.navigate("settings") { launchSingleTop = true } },
                 )
             }
             composable("search") { SearchScreen(db, vm.filters, bottomPad) { nav.navigate("car/$it") } }
@@ -118,9 +124,14 @@ private fun App(vm: AppVm) {
                 "emi?price={price}",
                 arguments = listOf(navArgument("price") { type = NavType.IntType; defaultValue = 0 }),
             ) { e -> EmiScreen(e.arguments?.getInt("price") ?: 0, bottomPad) }
-            composable("settings") { SettingsScreen(vm, bottomPad) }
-            composable("lights") { WarningLightsScreen(db, bottomPad) }
-            composable("compare") { CompareScreen(vm, onBack = { nav.popBackStack() }) { nav.navigate("car/$it") } }
+            composable("settings") {
+                Column(Modifier.fillMaxSize()) {
+                    com.sajeesh.carworld.ui.ScreenHeader("Settings", null) { nav.popBackStack() }
+                    SettingsScreen(vm, PaddingValues(bottom = 24.dp))
+                }
+            }
+            composable("lights") { WarningLightsScreen(db, bottomPad, onCar = { nav.navigate("car/$it") }) }
+            composable("compare") { CompareScreen(vm, bottomPad) { nav.navigate("car/$it") } }
             composable("brand/{id}") { e ->
                 BrandScreen(db, e.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) { nav.navigate("car/$it") }
             }
@@ -136,20 +147,21 @@ private fun App(vm: AppVm) {
                     onLights = { nav.navigateTab("lights") },
                     inCompare = (e.arguments?.getString("id") ?: "") in vm.compare,
                     onToggleCompare = { vm.toggleCompare(e.arguments?.getString("id") ?: "") },
-                    onOpenCompare = { nav.navigate("compare") { launchSingleTop = true } },
+                    onOpenCompare = { nav.navigateTab("compare") },
                 )
             }
         }
-        if (vm.compare.isNotEmpty() && route != "compare") {
+        if (vm.compare.isNotEmpty() && !topLevel) {
             ComparePill(
                 vm.compare.size,
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
-                    .padding(bottom = if (topLevel) 92.dp else 16.dp),
-            ) { nav.navigate("compare") { launchSingleTop = true } }
+                    .padding(bottom = 16.dp),
+            ) { nav.navigateTab("compare") }
         }
         if (topLevel) {
             GlassBottomBar(route, Modifier.align(Alignment.BottomCenter)) { nav.navigateTab(it) }
         }
+    }
     }
 }
 

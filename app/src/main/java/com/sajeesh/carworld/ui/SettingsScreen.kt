@@ -50,10 +50,6 @@ fun SettingsScreen(vm: AppVm, bottomPadding: PaddingValues) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, bottom = bottomPadding.calculateBottomPadding() + 16.dp)
     ) {
-        Column(Modifier.statusBarsPadding().padding(top = 14.dp, bottom = 4.dp, start = 4.dp)) {
-            Text("Settings", style = MaterialTheme.typography.headlineMedium)
-        }
-
         SectionTitle("Wallpaper & theme")
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             WALLPAPERS.forEach { wp ->

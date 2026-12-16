@@ -59,8 +59,9 @@ fun CarDb.apply(f: FilterState): List<Car> {
     val hi = PRICE_STEPS[f.priceTo]
     return cars.filter { c ->
         val brand = brandMap[c.brandId]
-        val hay = "${brand?.name} ${c.name} ${c.years} ${if (c.used) "used discontinued old" else "new"} ${c.body} ${c.fuel} ${brand?.country} ${brand?.fullName} ${c.engine} ${c.drive}".lowercase()
-        (words.isEmpty() || words.all { hay.contains(it) }) &&
+        val hay = "${brand?.name} ${c.name} ${c.years} ${if (c.used) "used discontinued old" else "new"} ${c.body} ${c.fuel} ${brand?.country} ${brand?.fullName} ${c.engine} ${c.drive} ${c.trims.joinToString(" ") { it.name }}".lowercase()
+        val hayCompact = hay.replace(" ", "").replace("-", "")
+        (words.isEmpty() || words.all { hay.contains(it) || hayCompact.contains(it.replace("-", "")) }) &&
             (f.bodies.isEmpty() || c.body in f.bodies) &&
             (f.fuels.isEmpty() || c.fuel in f.fuels) &&
             (f.origins.isEmpty() || (brand != null && brand.country in f.origins)) &&

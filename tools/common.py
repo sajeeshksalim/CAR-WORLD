@@ -76,6 +76,9 @@ FULL = {
     "gac": "GAC Motor — Guangzhou Automobile Group",
     "zeekr": "Zeekr — premium electric brand of Geely",
     "mercury": "Mercury — former Ford Motor Company brand (closed 2011)",
+    "baic": "BAIC — Beijing Automotive Industry Holding Co.",
+    "maxus": "Maxus — commercial-vehicle brand of China's SAIC Motor (formerly LDV)",
+    "ineos": "INEOS Automotive — owned by British chemicals group INEOS",
     "tata": "Tata Motors — part of India's Tata Group",
     "mahindra": "Mahindra & Mahindra — founded by J.C. and K.C. Mahindra",
 }
@@ -112,4 +115,5 @@ def C(brand, name, body, price, fuel, engine, liters, hp, nm, trans, drive, seat
         "trans": trans, "drive": drive, "seats": seats, "economy": eco, "accel": accel, "rel": rel,
         "problems": _split(problems), "pros": _split(pros), "cons": _split(cons),
         "faults": list(faults or []),
+        "trims": [],
     })

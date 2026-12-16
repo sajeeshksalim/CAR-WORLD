@@ -41,7 +41,10 @@ data class Car(
     val used: Boolean = false,
     val years: String = "",
     val faults: List<Fault> = emptyList(),
+    val trims: List<Trim> = emptyList(),
 )
+
+data class Trim(val name: String, val price: Int, val note: String)
 
 /** A warning sign the driver notices, why it happens, and what to do. */
 data class Fault(val sign: String, val cause: String, val action: String, val red: Boolean)
@@ -49,7 +52,7 @@ data class Fault(val sign: String, val cause: String, val action: String, val re
 /** Dashboard warning light for the general guide. */
 data class WarningLight(
     val name: String, val color: String, val looks: String,
-    val meaning: String, val cause: String, val action: String,
+    val meaning: String, val cause: String, val action: String, val brands: String = "",
 )
 
 data class CarDb(
@@ -112,12 +115,15 @@ data class CarDb(
                     faults = (c.optJSONArray("faults")?.objects() ?: emptyList()).map { f ->
                         Fault(f.optString("sign"), f.optString("cause"), f.optString("action"), f.optString("sev") == "red")
                     },
+                    trims = (c.optJSONArray("trims")?.objects() ?: emptyList()).map { t ->
+                        Trim(t.optString("name"), t.optInt("price", 0), t.optString("note"))
+                    },
                 )
             }
             val lights = (root.optJSONArray("warningLights")?.objects() ?: emptyList()).map { w ->
                 WarningLight(
                     w.optString("name"), w.optString("color"), w.optString("looks"),
-                    w.optString("meaning"), w.optString("cause"), w.optString("action"),
+                    w.optString("meaning"), w.optString("cause"), w.optString("action"), w.optString("brands"),
                 )
             }
             return CarDb(root.optInt("version", 0), root.optString("updated", ""), brands, cars, lights)

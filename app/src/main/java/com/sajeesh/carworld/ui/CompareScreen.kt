@@ -85,7 +85,7 @@ private fun rows(db: CarDb): List<SpecRow> = listOf(
 )
 
 @Composable
-fun CompareScreen(vm: AppVm, onBack: () -> Unit, onCar: (String) -> Unit) {
+fun CompareScreen(vm: AppVm, bottomPadding: androidx.compose.foundation.layout.PaddingValues, onCar: (String) -> Unit) {
     val db = vm.db
     val cars = vm.compare.mapNotNull { db.carMap[it] }
     var picking by rememberSaveable { mutableStateOf(false) }
@@ -94,7 +94,7 @@ fun CompareScreen(vm: AppVm, onBack: () -> Unit, onCar: (String) -> Unit) {
     val hScroll = rememberScrollState()
 
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Compare", "${cars.size} of $MAX_COMPARE cars · best value highlighted", onBack)
+        ScreenHeader("Compare", "${cars.size} of $MAX_COMPARE cars · best value highlighted")
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
 
             if (cars.size < MAX_COMPARE) {
@@ -121,8 +121,9 @@ fun CompareScreen(vm: AppVm, onBack: () -> Unit, onCar: (String) -> Unit) {
                         }
                         val words = query.lowercase().split(" ").filter { it.isNotBlank() }
                         val matches = if (words.isEmpty()) emptyList() else db.cars.filter { c ->
-                            val hay = (db.fullName(c) + " " + c.years + " " + c.body).lowercase()
-                            c.id !in vm.compare && words.all { hay.contains(it) }
+                            val hay = (db.fullName(c) + " " + c.years + " " + c.body + " " + c.trims.joinToString(" ") { it.name }).lowercase()
+                            val compact = hay.replace(" ", "").replace("-", "")
+                            c.id !in vm.compare && words.all { hay.contains(it) || compact.contains(it.replace("-", "")) }
                         }.take(25)
                         if (words.isNotEmpty() && matches.isEmpty()) {
                             Text("No cars found", style = MaterialTheme.typography.bodyMedium, color = TextMid, modifier = Modifier.padding(top = 10.dp))
@@ -154,7 +155,7 @@ fun CompareScreen(vm: AppVm, onBack: () -> Unit, onCar: (String) -> Unit) {
                 GlassCard(Modifier.fillMaxWidth()) {
                     Text("No cars selected yet", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Tap \"Add a car to compare\" above, or open any car and tap \"Compare\". You can compare up to $MAX_COMPARE cars.",
+                        "Tap \"Add a car to compare\" above, or tap the ⇄ button next to any car in a list, or \"Add to compare\" on a car page. You can compare up to $MAX_COMPARE cars.",
                         style = MaterialTheme.typography.bodyMedium, color = TextMid,
                     )
                 }
@@ -218,7 +219,7 @@ fun CompareScreen(vm: AppVm, onBack: () -> Unit, onCar: (String) -> Unit) {
                 style = MaterialTheme.typography.bodySmall, color = TextLow,
                 modifier = Modifier.padding(top = 12.dp),
             )
-            Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 24.dp), horizontalArrangement = Arrangement.End) {
+            Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 24.dp + bottomPadding.calculateBottomPadding()), horizontalArrangement = Arrangement.End) {
                 GlassChip("Clear all", false, { vm.clearCompare() }, Icons.Filled.Close)
             }
             Spacer(Modifier.navigationBarsPadding())

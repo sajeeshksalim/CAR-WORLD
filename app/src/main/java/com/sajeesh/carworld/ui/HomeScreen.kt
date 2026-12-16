@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +45,7 @@ fun HomeScreen(
     onSearch: () -> Unit,
     onBody: (String) -> Unit,
     onBrand: (String) -> Unit,
+    onSettings: () -> Unit,
 ) {
     var country by rememberSaveable { mutableStateOf("All") }
     val counts = db.cars.groupingBy { it.brandId }.eachCount()
@@ -54,12 +56,17 @@ fun HomeScreen(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottomPadding.calculateBottomPadding() + 16.dp),
     ) {
         item {
-            Column(Modifier.statusBarsPadding().padding(top = 18.dp, bottom = 14.dp, start = 4.dp)) {
-                Text("CAR WORLD", style = MaterialTheme.typography.displaySmall)
-                Text(
-                    "${db.brands.size} brands · ${db.cars.size} models · prices in SAR",
-                    style = MaterialTheme.typography.bodyLarge, color = TextMid,
-                )
+            Row(Modifier.statusBarsPadding().padding(top = 18.dp, bottom = 14.dp, start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("CAR WORLD", style = MaterialTheme.typography.displaySmall)
+                    Text(
+                        "${db.brands.size} brands · ${db.cars.size} models · prices in SAR",
+                        style = MaterialTheme.typography.bodyLarge, color = TextMid,
+                    )
+                }
+                androidx.compose.material3.IconButton(onClick = onSettings, modifier = Modifier.glass(androidx.compose.foundation.shape.CircleShape)) {
+                    Icon(Icons.Filled.Settings, "Settings", tint = TextHigh)
+                }
             }
         }
         item {
