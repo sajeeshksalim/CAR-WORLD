@@ -36,8 +36,9 @@ import com.sajeesh.carworld.data.flagOf
 fun BrandScreen(db: CarDb, brandId: String, onBack: () -> Unit, onCar: (String) -> Unit) {
     val brand = db.brandMap[brandId] ?: return
     val cars = db.carsOf(brandId)
-    val grouped = cars.groupBy { it.body }.toList()
-        .sortedBy { (body, _) -> BODY_TYPES.indexOf(body).let { if (it < 0) 99 else it } }
+    val grouped = cars.filter { !it.used }.groupBy { it.body }.toList()
+        .sortedBy { (body, _) -> BODY_TYPES.indexOf(body).let { if (it < 0) 99 else it } } +
+        listOfNotNull(cars.filter { it.used }.takeIf { it.isNotEmpty() }?.let { "Discontinued — used market" to it })
 
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(brand.nameWithCountry, "${cars.size} models", onBack)

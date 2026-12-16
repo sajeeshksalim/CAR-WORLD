@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +54,7 @@ import com.sajeesh.carworld.ui.LocalAccent
 import com.sajeesh.carworld.ui.SearchScreen
 import com.sajeesh.carworld.ui.SettingsScreen
 import com.sajeesh.carworld.ui.TextMid
+import com.sajeesh.carworld.ui.WarningLightsScreen
 import com.sajeesh.carworld.ui.glass
 import com.sajeesh.carworld.ui.wallpaperById
 
@@ -73,6 +75,7 @@ private val TABS = listOf(
     Tab("home", "Home", Icons.Filled.Home),
     Tab("search", "Search", Icons.Filled.Search),
     Tab("emi?price=0", "EMI", Icons.Filled.Calculate),
+    Tab("lights", "Warnings", Icons.Filled.Warning),
     Tab("settings", "Settings", Icons.Filled.Settings),
 )
 
@@ -87,7 +90,7 @@ private fun App(vm: AppVm) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "home"
-    val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "settings"
+    val topLevel = route == "home" || route == "search" || route.startsWith("emi") || route == "settings" || route == "lights"
     val bottomPad = PaddingValues(bottom = 96.dp)
     val db = vm.db
 
@@ -111,6 +114,7 @@ private fun App(vm: AppVm) {
                 arguments = listOf(navArgument("price") { type = NavType.IntType; defaultValue = 0 }),
             ) { e -> EmiScreen(e.arguments?.getInt("price") ?: 0, bottomPad) }
             composable("settings") { SettingsScreen(vm, bottomPad) }
+            composable("lights") { WarningLightsScreen(db, bottomPad) }
             composable("brand/{id}") { e ->
                 BrandScreen(db, e.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) { nav.navigate("car/$it") }
             }
@@ -123,6 +127,7 @@ private fun App(vm: AppVm) {
                     onBack = { nav.popBackStack() },
                     onEmi = { price -> nav.navigate("emi?price=$price") },
                     onBrand = { nav.navigate("brand/$it") },
+                    onLights = { nav.navigateTab("lights") },
                 )
             }
         }
@@ -153,11 +158,11 @@ private fun GlassBottomBar(current: String, modifier: Modifier, onTab: (String) 
                 Modifier.weight(1f).clip(RoundedCornerShape(24.dp))
                     .then(if (selected) Modifier.background(accent.copy(alpha = 0.22f)) else Modifier)
                     .clickable { onTab(tab.route) }
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = 8.dp, horizontal = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Icon(tab.icon, tab.label, tint = if (selected) accent else TextMid)
-                Text(tab.label, style = MaterialTheme.typography.labelMedium, color = if (selected) accent else TextMid)
+                Text(tab.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, color = if (selected) accent else TextMid)
             }
         }
     }

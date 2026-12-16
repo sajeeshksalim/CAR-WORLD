@@ -33,6 +33,9 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,11 +50,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sajeesh.carworld.data.CarDb
+import com.sajeesh.carworld.data.Fault
 import com.sajeesh.carworld.data.flagOf
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DetailScreen(db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> Unit, onBrand: (String) -> Unit) {
+fun DetailScreen(
+    db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> Unit, onBrand: (String) -> Unit, onLights: () -> Unit,
+) {
     val car = db.carMap[carId] ?: return
     val brand = db.brandOf(car)
     val accent = LocalAccent.current
@@ -70,7 +76,8 @@ fun DetailScreen(db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> U
                     Column(Modifier.weight(1f)) {
                         Text(db.fullName(car), style = MaterialTheme.typography.headlineSmall)
                         Text(
-                            "${car.body} · ${car.fuel} · ${if (car.year > 0) car.year.toString() + " model" else ""}",
+                            if (car.used) "${car.body} · ${car.fuel} · built ${car.years}"
+                            else "${car.body} · ${car.fuel} · ${if (car.year > 0) car.year.toString() + " model" else ""}",
                             style = MaterialTheme.typography.bodyMedium, color = TextMid,
                         )
                     }
@@ -85,13 +92,18 @@ fun DetailScreen(db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> U
                     if (brand.fullName.isNotBlank()) Text(brand.fullName, style = MaterialTheme.typography.bodyMedium, color = TextMid)
                 }
                 Spacer(Modifier.height(16.dp))
-                Text("Price", style = MaterialTheme.typography.labelLarge, color = TextMid)
+                Text(if (car.used) "Used-market price" else "Price", style = MaterialTheme.typography.labelLarge, color = TextMid)
                 Text(priceRange(car), style = MaterialTheme.typography.headlineMedium, color = accent)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (car.estimated) Tag("Estimate (converted, not a Saudi dealer price)", Warn)
-                    else Tag("Approx. Saudi price incl. VAT", Good)
-                    Tag(if (car.soldInKsa) "Sold in KSA" else "Not officially sold in KSA", if (car.soldInKsa) Good else Bad)
+                    if (car.used) {
+                        Tag("Discontinued · ${car.years}", Warn)
+                        Tag("Depends on year, km & condition", TextMid)
+                    } else {
+                        if (car.estimated) Tag("Estimate (converted, not a Saudi dealer price)", Warn)
+                        else Tag("Approx. Saudi price incl. VAT", Good)
+                        Tag(if (car.soldInKsa) "Sold in KSA" else "Not officially sold in KSA", if (car.soldInKsa) Good else Bad)
+                    }
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -125,6 +137,12 @@ fun DetailScreen(db: CarDb, carId: String, onBack: () -> Unit, onEmi: (Int) -> U
                 Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     pair.forEach { (icon, label, value) -> SpecTile(icon, label, value.ifBlank { "—" }, Modifier.weight(1f)) }
                 }
+            }
+
+            if (car.faults.isNotEmpty()) {
+                SectionTitle("Warning signs: cause & what to do")
+                car.faults.forEach { FaultCard(it) }
+                ActionButton("All dashboard warning lights", Icons.Filled.Warning, Modifier.fillMaxWidth().padding(top = 4.dp), onLights)
             }
 
             if (car.problems.isNotEmpty() || (brand?.issues?.isNotEmpty() == true)) {
@@ -187,3 +205,34 @@ fun ActionButton(text: String, icon: ImageVector, modifier: Modifier = Modifier,
     }
 }
 
+
+@Composable
+fun FaultCard(f: Fault) {
+    val col = if (f.red) Bad else Warn
+    GlassCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+        Row(verticalAlignment = Alignment.Top) {
+            Icon(Icons.Filled.Warning, null, tint = col, modifier = Modifier.padding(top = 2.dp).size(22.dp))
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text(f.sign, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Tag(if (f.red) "Stop / act now" else "Check soon", col)
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        LabeledLine(Icons.Filled.Info, "Cause", f.cause)
+        Spacer(Modifier.height(6.dp))
+        LabeledLine(Icons.Filled.Build, "What to do", f.action)
+    }
+}
+
+@Composable
+fun LabeledLine(icon: ImageVector, label: String, text: String) {
+    Row(verticalAlignment = Alignment.Top) {
+        Icon(icon, null, tint = LocalAccent.current, modifier = Modifier.padding(top = 2.dp).size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Column {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = LocalAccent.current)
+            Text(text, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}

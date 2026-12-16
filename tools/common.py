@@ -75,6 +75,7 @@ FULL = {
     "exeed": "Exeed — premium brand of Chery Group",
     "gac": "GAC Motor — Guangzhou Automobile Group",
     "zeekr": "Zeekr — premium electric brand of Geely",
+    "mercury": "Mercury — former Ford Motor Company brand (closed 2011)",
     "tata": "Tata Motors — part of India's Tata Group",
     "mahindra": "Mahindra & Mahindra — founded by J.C. and K.C. Mahindra",
 }
@@ -89,16 +90,26 @@ def B(id, name, country, issues=""):
     BRANDS.append({"id": id, "name": name, "full": FULL[id], "country": country, "issues": _split(issues)})
 
 
+def F(sign, cause, action, sev="amber"):
+    """One warning sign: what you notice -> why -> what to do. sev: red (stop now) / amber (check soon)."""
+    assert sev in ("red", "amber"), sev
+    return {"sign": sign, "cause": cause, "action": action, "sev": sev}
+
+
 def C(brand, name, body, price, fuel, engine, liters, hp, nm, trans, drive, seats, eco, accel, rel,
-      problems="", pros="", cons="", ksa=True, est=False, year=2026):
+      problems="", pros="", cons="", ksa=True, est=False, year=2026, years=None, used=False, faults=None):
     assert body in BODIES, (name, body)
     assert fuel in FUELS, (name, fuel)
     lo, hi = price
     cid = brand + "-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    if used:
+        cid += "-" + str(year)
     CARS.append({
         "id": cid, "brand": brand, "name": name, "body": body, "year": year,
-        "price": [int(lo * 1000), int(hi * 1000)], "est": est or not ksa, "ksa": ksa,
+        "price": [int(lo * 1000), int(hi * 1000)], "est": est or not ksa or used, "ksa": ksa,
+        "used": used, "years": years or "",
         "fuel": fuel, "engine": engine, "liters": liters, "hp": hp, "torque": nm,
         "trans": trans, "drive": drive, "seats": seats, "economy": eco, "accel": accel, "rel": rel,
         "problems": _split(problems), "pros": _split(pros), "cons": _split(cons),
+        "faults": list(faults or []),
     })

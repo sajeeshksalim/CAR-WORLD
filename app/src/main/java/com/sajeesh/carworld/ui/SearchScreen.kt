@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.sajeesh.carworld.ENGINE_BANDS
 import com.sajeesh.carworld.FilterState
 import com.sajeesh.carworld.PRICE_STEPS
+import com.sajeesh.carworld.STATUS_OPTIONS
 import com.sajeesh.carworld.SortBy
 import com.sajeesh.carworld.apply
 import com.sajeesh.carworld.data.BODY_TYPES
@@ -77,7 +78,7 @@ fun SearchScreen(db: CarDb, f: FilterState, bottomPadding: PaddingValues, onCar:
                     value = f.query,
                     onValueChange = { f.query = it },
                     modifier = Modifier.weight(1f).glass(RoundedCornerShape(50), strong = true).focusRequester(focus),
-                    placeholder = { Text("e.g. Toyota hybrid, Patrol, 7 seater…", color = TextLow) },
+                    placeholder = { Text("e.g. CX-9, Pajero, Toyota hybrid…", color = TextLow) },
                     leadingIcon = { Icon(Icons.Filled.Search, null, tint = accent) },
                     trailingIcon = {
                         if (f.query.isNotEmpty()) IconButton(onClick = { f.query = "" }) {
@@ -109,6 +110,12 @@ fun SearchScreen(db: CarDb, f: FilterState, bottomPadding: PaddingValues, onCar:
         item {
             AnimatedVisibility(visible = showFilters) {
                 GlassCard(Modifier.fillMaxWidth().padding(top = 12.dp), strong = true) {
+                    FilterLabel("Model status")
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        STATUS_OPTIONS.forEach { st ->
+                            GlassChip(if (st == "Discontinued") "Discontinued (used)" else st, f.status == st, { f.status = st })
+                        }
+                    }
                     FilterLabel("Body type")
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         BODY_TYPES.forEach { b ->

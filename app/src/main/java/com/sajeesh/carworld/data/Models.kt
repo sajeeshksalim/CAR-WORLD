@@ -38,6 +38,18 @@ data class Car(
     val problems: List<String>,
     val pros: List<String>,
     val cons: List<String>,
+    val used: Boolean = false,
+    val years: String = "",
+    val faults: List<Fault> = emptyList(),
+)
+
+/** A warning sign the driver notices, why it happens, and what to do. */
+data class Fault(val sign: String, val cause: String, val action: String, val red: Boolean)
+
+/** Dashboard warning light for the general guide. */
+data class WarningLight(
+    val name: String, val color: String, val looks: String,
+    val meaning: String, val cause: String, val action: String,
 )
 
 data class CarDb(
@@ -45,6 +57,7 @@ data class CarDb(
     val updated: String,
     val brands: List<Brand>,
     val cars: List<Car>,
+    val warningLights: List<WarningLight> = emptyList(),
 ) {
     val brandMap: Map<String, Brand> = brands.associateBy { it.id }
     val carMap: Map<String, Car> = cars.associateBy { it.id }
@@ -55,7 +68,7 @@ data class CarDb(
     fun fullName(car: Car): String = "${brandMap[car.brandId]?.name ?: ""} ${car.name}".trim()
 
     companion object {
-        val EMPTY = CarDb(0, "", emptyList(), emptyList())
+        val EMPTY = CarDb(0, "", emptyList(), emptyList(), emptyList())
 
         fun parse(text: String): CarDb {
             val root = JSONObject(text)
@@ -94,9 +107,20 @@ data class CarDb(
                     problems = c.optJSONArray("problems").strings(),
                     pros = c.optJSONArray("pros").strings(),
                     cons = c.optJSONArray("cons").strings(),
+                    used = c.optBoolean("used", false),
+                    years = c.optString("years", ""),
+                    faults = (c.optJSONArray("faults")?.objects() ?: emptyList()).map { f ->
+                        Fault(f.optString("sign"), f.optString("cause"), f.optString("action"), f.optString("sev") == "red")
+                    },
                 )
             }
-            return CarDb(root.optInt("version", 0), root.optString("updated", ""), brands, cars)
+            val lights = (root.optJSONArray("warningLights")?.objects() ?: emptyList()).map { w ->
+                WarningLight(
+                    w.optString("name"), w.optString("color"), w.optString("looks"),
+                    w.optString("meaning"), w.optString("cause"), w.optString("action"),
+                )
+            }
+            return CarDb(root.optInt("version", 0), root.optString("updated", ""), brands, cars, lights)
         }
     }
 }

@@ -197,7 +197,8 @@ fun CarRow(db: CarDb, car: Car, showBrand: Boolean = true, onClick: () -> Unit) 
             Spacer(Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.End) {
                 Text(shortSar(car.priceMin) + "+", style = MaterialTheme.typography.titleSmall, color = LocalAccent.current)
-                if (car.estimated) Text("estimate", style = MaterialTheme.typography.labelSmall, color = TextLow)
+                if (car.used) Text("used · ${car.years}", style = MaterialTheme.typography.labelSmall, color = Warn)
+                else if (car.estimated) Text("estimate", style = MaterialTheme.typography.labelSmall, color = TextLow)
             }
         }
     }

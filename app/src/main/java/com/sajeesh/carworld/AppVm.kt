@@ -30,19 +30,23 @@ class FilterState {
     var minSeats by mutableStateOf(0)
     var engine by mutableStateOf("Any")
     var ksaOnly by mutableStateOf(false)
+    var status by mutableStateOf("All")
     var sort by mutableStateOf(SortBy.NAME)
 
     fun activeCount(): Int =
         bodies.size + fuels.size + origins.size +
             (if (priceFrom > 0 || priceTo < PRICE_STEPS.lastIndex) 1 else 0) +
-            (if (minSeats > 0) 1 else 0) + (if (engine != "Any") 1 else 0) + (if (ksaOnly) 1 else 0)
+            (if (minSeats > 0) 1 else 0) + (if (engine != "Any") 1 else 0) + (if (ksaOnly) 1 else 0) +
+            (if (status != "All") 1 else 0)
 
     fun reset() {
         bodies.clear(); fuels.clear(); origins.clear()
         priceFrom = 0; priceTo = PRICE_STEPS.lastIndex
-        minSeats = 0; engine = "Any"; ksaOnly = false; sort = SortBy.NAME
+        minSeats = 0; engine = "Any"; ksaOnly = false; status = "All"; sort = SortBy.NAME
     }
 }
+
+val STATUS_OPTIONS = listOf("All", "New", "Discontinued")
 
 val ENGINE_BANDS = listOf("Any", "Up to 1.6L", "1.7–2.5L", "2.6–3.5L", "Above 3.5L", "Electric")
 
@@ -53,7 +57,7 @@ fun CarDb.apply(f: FilterState): List<Car> {
     val hi = PRICE_STEPS[f.priceTo]
     return cars.filter { c ->
         val brand = brandMap[c.brandId]
-        val hay = "${brand?.name} ${c.name} ${c.body} ${c.fuel} ${brand?.country} ${brand?.fullName} ${c.engine} ${c.drive}".lowercase()
+        val hay = "${brand?.name} ${c.name} ${c.years} ${if (c.used) "used discontinued old" else "new"} ${c.body} ${c.fuel} ${brand?.country} ${brand?.fullName} ${c.engine} ${c.drive}".lowercase()
         (words.isEmpty() || words.all { hay.contains(it) }) &&
             (f.bodies.isEmpty() || c.body in f.bodies) &&
             (f.fuels.isEmpty() || c.fuel in f.fuels) &&
@@ -61,6 +65,7 @@ fun CarDb.apply(f: FilterState): List<Car> {
             (c.priceMax >= lo && c.priceMin <= hi) &&
             (c.seats >= f.minSeats) &&
             (!f.ksaOnly || c.soldInKsa) &&
+            (f.status == "All" || (f.status == "New" && !c.used) || (f.status == "Discontinued" && c.used)) &&
             when (f.engine) {
                 "Up to 1.6L" -> c.liters in 0.1..1.6
                 "1.7–2.5L" -> c.liters in 1.61..2.5
