@@ -94,7 +94,7 @@ class AppVm(app: Application) : AndroidViewModel(app) {
     var loading by mutableStateOf(true); private set
     var refreshing by mutableStateOf(false); private set
     var status by mutableStateOf<String?>(null)
-    var wallpaperId by mutableStateOf(prefs.getString("wallpaper", "night") ?: "night"); private set
+    var appearance by mutableStateOf(prefs.getString("appearance", "system") ?: "system"); private set
     var autoUpdate by mutableStateOf(prefs.getBoolean("autoUpdate", true)); private set
     var lastCheck by mutableStateOf(prefs.getLong("lastCheck", 0L)); private set
 
@@ -147,9 +147,9 @@ class AppVm(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun chooseWallpaper(id: String) {
-        wallpaperId = id
-        prefs.edit().putString("wallpaper", id).apply()
+    fun chooseAppearance(mode: String) {
+        appearance = mode
+        prefs.edit().putString("appearance", mode).apply()
     }
 
     fun toggleAutoUpdate(on: Boolean) {

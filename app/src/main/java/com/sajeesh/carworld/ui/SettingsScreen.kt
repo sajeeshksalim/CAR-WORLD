@@ -50,22 +50,13 @@ fun SettingsScreen(vm: AppVm, bottomPadding: PaddingValues) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, bottom = bottomPadding.calculateBottomPadding() + 16.dp)
     ) {
-        SectionTitle("Wallpaper & theme")
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            WALLPAPERS.forEach { wp ->
-                val selected = wp.id == vm.wallpaperId
-                Column(Modifier.weight(1f).clickable { vm.chooseWallpaper(wp.id) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(
-                        painterResource(wp.res), wp.name,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(0.5f).clip(RoundedCornerShape(16.dp))
-                            .border(if (selected) 3.dp else 1.dp, if (selected) wp.accent else Color.White.copy(alpha = 0.4f), RoundedCornerShape(16.dp)),
-                    )
-                    Text(
-                        wp.name, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-                        color = if (selected) wp.accent else TextMid, modifier = Modifier.padding(top = 6.dp),
-                    )
-                }
+        SectionTitle("Appearance")
+        GlassCard(Modifier.fillMaxWidth()) {
+            Text("Liquid glass theme", style = MaterialTheme.typography.titleSmall)
+            Text("Light or dark — follows your phone by default", style = MaterialTheme.typography.bodySmall, color = TextMid)
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                APPEARANCE_OPTIONS.forEach { (k, label) -> GlassChip(label, vm.appearance == k, { vm.chooseAppearance(k) }) }
             }
         }
 
@@ -84,7 +75,7 @@ fun SettingsScreen(vm: AppVm, bottomPadding: PaddingValues) {
                 }
                 Switch(
                     checked = vm.autoUpdate, onCheckedChange = { vm.toggleAutoUpdate(it) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = Color(0xFF15151F)),
+                    colors = SwitchDefaults.colors(checkedTrackColor = accent, checkedThumbColor = OnAccent),
                 )
             }
             Spacer(Modifier.height(12.dp))

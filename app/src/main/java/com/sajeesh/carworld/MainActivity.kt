@@ -49,6 +49,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.sajeesh.carworld.ui.OnAccent
 import com.sajeesh.carworld.ui.BodyScreen
 import com.sajeesh.carworld.ui.BrandScreen
 import com.sajeesh.carworld.ui.CompareScreen
@@ -64,7 +65,6 @@ import com.sajeesh.carworld.ui.SettingsScreen
 import com.sajeesh.carworld.ui.TextMid
 import com.sajeesh.carworld.ui.WarningLightsScreen
 import com.sajeesh.carworld.ui.glass
-import com.sajeesh.carworld.ui.wallpaperById
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,7 +72,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val vm: AppVm = viewModel()
-            CarWorldTheme(wallpaperById(vm.wallpaperId)) { App(vm) }
+            CarWorldTheme(vm.appearance) { App(vm) }
         }
     }
 }
@@ -181,9 +181,9 @@ private fun ComparePill(count: Int, modifier: Modifier, onClick: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.CompareArrows, null, tint = Color(0xFF15151F))
+        Icon(Icons.Filled.CompareArrows, null, tint = OnAccent)
         Spacer(Modifier.width(8.dp))
-        Text("Compare $count ${if (count == 1) "car" else "cars"}", style = MaterialTheme.typography.labelLarge, color = Color(0xFF15151F))
+        Text("Compare $count ${if (count == 1) "car" else "cars"}", style = MaterialTheme.typography.labelLarge, color = OnAccent)
     }
 }
 

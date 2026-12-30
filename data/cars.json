@@ -1,6 +1,6 @@
 {
- "version": 3,
- "updated": "2026-12-16",
+ "version": 4,
+ "updated": "2026-12-30",
  "currency": "SAR",
  "brands": [
   {
@@ -30812,6 +30812,507 @@
     }
    ],
    "trims": []
+  },
+  {
+   "id": "bmw-2-series-gran-coupe",
+   "brand": "bmw",
+   "name": "2 Series Gran Coupe",
+   "body": "Sedan",
+   "year": 2026,
+   "price": [
+    165000,
+    265000
+   ],
+   "est": false,
+   "ksa": true,
+   "used": false,
+   "years": "",
+   "fuel": "Petrol",
+   "engine": "1.5L turbo 3-cyl (218) / 2.0L turbo (M235)",
+   "liters": 1.5,
+   "hp": 156,
+   "torque": 230,
+   "trans": "7-speed DCT",
+   "drive": "FWD/AWD",
+   "seats": 5,
+   "economy": "6.2 L/100km",
+   "accel": 8.7,
+   "rel": 3,
+   "problems": [
+    "Dual-clutch can be jerky in slow traffic",
+    "Firm ride on M Sport wheels"
+   ],
+   "pros": [
+    "Premium cabin with BMW curved screen",
+    "Economical 218 engine",
+    "Fast M235 version"
+   ],
+   "cons": [
+    "Tight rear headroom",
+    "Not rear-wheel drive like bigger BMWs"
+   ],
+   "faults": [
+    {
+     "sign": "Vibration at idle or rough idle, sometimes with check-engine light (1.5L 3-cylinder)",
+     "cause": "3-cylinder engines vibrate more by nature; worn engine mounts or a failing ignition coil make it worse",
+     "action": "Check engine mounts and ignition coils; idle vibration with no warning light is usually normal for this engine",
+     "sev": "amber"
+    },
+    {
+     "sign": "Jerky take-off or clunks in slow traffic; 'Transmission overheating — stop' message",
+     "cause": "Dual-clutch overheating when creeping in traffic or on slopes; clutch-actuator/mechatronic fault",
+     "action": "Don't creep or hold on slopes with throttle — use the brake; if the warning appears stop in P and let it cool; service DCT fluid; persistent jerks → clutch adaptation / mechatronic check",
+     "sev": "amber"
+    },
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    }
+   ],
+   "trims": [
+    {
+     "name": "218 Gran Coupe",
+     "price": 165000,
+     "note": "1.5T 156 hp"
+    },
+    {
+     "name": "220 Gran Coupe",
+     "price": 190000,
+     "note": "2.0T"
+    },
+    {
+     "name": "M235 xDrive",
+     "price": 265000,
+     "note": "2.0T 300 hp AWD"
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-series-coupe",
+   "brand": "bmw",
+   "name": "2 Series Coupe",
+   "body": "Coupe",
+   "year": 2026,
+   "price": [
+    205000,
+    305000
+   ],
+   "est": false,
+   "ksa": true,
+   "used": false,
+   "years": "",
+   "fuel": "Petrol",
+   "engine": "2.0L turbo 4-cyl / 3.0L turbo inline-6 (M240i)",
+   "liters": 2.0,
+   "hp": 184,
+   "torque": 300,
+   "trans": "8-speed auto",
+   "drive": "RWD/AWD",
+   "seats": 4,
+   "economy": "7.0 L/100km",
+   "accel": 7.5,
+   "rel": 4,
+   "problems": [
+    "Small rear seats and boot"
+   ],
+   "pros": [
+    "Rear-wheel-drive fun",
+    "Proven B48/B58 engines"
+   ],
+   "cons": [
+    "Two-door practicality"
+   ],
+   "faults": [
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    },
+    {
+     "sign": "Check-engine light (amber, steady)",
+     "cause": "Loose fuel cap, oxygen/air-flow sensor, ignition coil or spark plug — many possible causes",
+     "action": "Tighten fuel cap; get the OBD code read soon. If it FLASHES, slow down and stop — active misfire can destroy the catalytic converter",
+     "sev": "amber"
+    },
+    {
+     "sign": "Battery light or slow cranking in the morning",
+     "cause": "Battery weakened by heat (batteries often last only 2–3 years in KSA), alternator or belt fault",
+     "action": "Test battery and alternator; replace battery every 2–3 years",
+     "sev": "amber"
+    }
+   ],
+   "trims": [
+    {
+     "name": "220i Coupe",
+     "price": 205000,
+     "note": "2.0T 184 hp"
+    },
+    {
+     "name": "230i Coupe",
+     "price": 235000,
+     "note": "2.0T 245 hp"
+    },
+    {
+     "name": "M240i xDrive",
+     "price": 305000,
+     "note": "3.0 I6 374 hp"
+    }
+   ]
+  },
+  {
+   "id": "bmw-m2",
+   "brand": "bmw",
+   "name": "M2",
+   "body": "Coupe",
+   "year": 2026,
+   "price": [
+    360000,
+    395000
+   ],
+   "est": false,
+   "ksa": true,
+   "used": false,
+   "years": "",
+   "fuel": "Petrol",
+   "engine": "3.0L twin-turbo inline-6",
+   "liters": 3.0,
+   "hp": 473,
+   "torque": 600,
+   "trans": "8-speed auto / 6MT",
+   "drive": "RWD",
+   "seats": 4,
+   "economy": "10.2 L/100km",
+   "accel": 4.1,
+   "rel": 4,
+   "problems": [
+    "Very firm ride; costly tyres and brakes"
+   ],
+   "pros": [
+    "Pure M-car performance"
+   ],
+   "cons": [
+    "Heavy for its size"
+   ],
+   "faults": [
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    },
+    {
+     "sign": "Check-engine light (amber, steady)",
+     "cause": "Loose fuel cap, oxygen/air-flow sensor, ignition coil or spark plug — many possible causes",
+     "action": "Tighten fuel cap; get the OBD code read soon. If it FLASHES, slow down and stop — active misfire can destroy the catalytic converter",
+     "sev": "amber"
+    },
+    {
+     "sign": "Battery light or slow cranking in the morning",
+     "cause": "Battery weakened by heat (batteries often last only 2–3 years in KSA), alternator or belt fault",
+     "action": "Test battery and alternator; replace battery every 2–3 years",
+     "sev": "amber"
+    }
+   ],
+   "trims": [
+    {
+     "name": "M2",
+     "price": 360000,
+     "note": "473 hp, 8AT or 6MT"
+    },
+    {
+     "name": "M2 CS",
+     "price": 450000,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-series-active-tourer",
+   "brand": "bmw",
+   "name": "2 Series Active Tourer",
+   "body": "Van/MPV",
+   "year": 2026,
+   "price": [
+    160000,
+    195000
+   ],
+   "est": true,
+   "ksa": false,
+   "used": false,
+   "years": "",
+   "fuel": "Petrol",
+   "engine": "1.5L turbo 3-cyl",
+   "liters": 1.5,
+   "hp": 156,
+   "torque": 230,
+   "trans": "7-speed DCT",
+   "drive": "FWD",
+   "seats": 5,
+   "economy": "6.3 L/100km",
+   "accel": 8.9,
+   "rel": 3,
+   "problems": [
+    "Dual-clutch low-speed jerks"
+   ],
+   "pros": [
+    "Practical tall family hatch"
+   ],
+   "cons": [
+    "Not officially sold in KSA"
+   ],
+   "faults": [
+    {
+     "sign": "Vibration at idle or rough idle, sometimes with check-engine light (1.5L 3-cylinder)",
+     "cause": "3-cylinder engines vibrate more by nature; worn engine mounts or a failing ignition coil make it worse",
+     "action": "Check engine mounts and ignition coils; idle vibration with no warning light is usually normal for this engine",
+     "sev": "amber"
+    },
+    {
+     "sign": "Jerky take-off or clunks in slow traffic; 'Transmission overheating — stop' message",
+     "cause": "Dual-clutch overheating when creeping in traffic or on slopes; clutch-actuator/mechatronic fault",
+     "action": "Don't creep or hold on slopes with throttle — use the brake; if the warning appears stop in P and let it cool; service DCT fluid; persistent jerks → clutch adaptation / mechatronic check",
+     "sev": "amber"
+    },
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    }
+   ],
+   "trims": [
+    {
+     "name": "218i Active Tourer",
+     "price": 160000,
+     "note": ""
+    },
+    {
+     "name": "220i Active Tourer",
+     "price": 175000,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-series-gran-coupe-f44-2024",
+   "brand": "bmw",
+   "name": "2 Series Gran Coupe (F44)",
+   "body": "Sedan",
+   "year": 2024,
+   "price": [
+    70000,
+    160000
+   ],
+   "est": true,
+   "ksa": true,
+   "used": true,
+   "years": "2020–2024",
+   "fuel": "Petrol",
+   "engine": "1.5L turbo 3-cyl / 2.0L turbo",
+   "liters": 1.5,
+   "hp": 140,
+   "torque": 220,
+   "trans": "7-speed DCT / 8AT",
+   "drive": "FWD/AWD",
+   "seats": 5,
+   "economy": "6.0 L/100km",
+   "accel": 9.0,
+   "rel": 3,
+   "problems": [
+    "Dual-clutch jerky at low speed on 218i",
+    "Oil leaks as cars age"
+   ],
+   "pros": [
+    "Premium small sedan"
+   ],
+   "cons": [
+    "Tight rear"
+   ],
+   "faults": [
+    {
+     "sign": "Vibration at idle or rough idle, sometimes with check-engine light (1.5L 3-cylinder)",
+     "cause": "3-cylinder engines vibrate more by nature; worn engine mounts or a failing ignition coil make it worse",
+     "action": "Check engine mounts and ignition coils; idle vibration with no warning light is usually normal for this engine",
+     "sev": "amber"
+    },
+    {
+     "sign": "Jerky take-off or clunks in slow traffic; 'Transmission overheating — stop' message",
+     "cause": "Dual-clutch overheating when creeping in traffic or on slopes; clutch-actuator/mechatronic fault",
+     "action": "Don't creep or hold on slopes with throttle — use the brake; if the warning appears stop in P and let it cool; service DCT fluid; persistent jerks → clutch adaptation / mechatronic check",
+     "sev": "amber"
+    },
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    }
+   ],
+   "trims": [
+    {
+     "name": "218i Gran Coupe",
+     "price": 70000,
+     "note": "used price from"
+    },
+    {
+     "name": "220i Gran Coupe",
+     "price": 85000,
+     "note": ""
+    },
+    {
+     "name": "M235i xDrive",
+     "price": 130000,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-series-coupe-f22-2021",
+   "brand": "bmw",
+   "name": "2 Series Coupe (F22)",
+   "body": "Coupe",
+   "year": 2021,
+   "price": [
+    45000,
+    120000
+   ],
+   "est": true,
+   "ksa": true,
+   "used": true,
+   "years": "2014–2021",
+   "fuel": "Petrol",
+   "engine": "2.0L turbo (N20/B48) / 3.0L turbo (M240i)",
+   "liters": 2.0,
+   "hp": 184,
+   "torque": 270,
+   "trans": "8-speed auto",
+   "drive": "RWD",
+   "seats": 4,
+   "economy": "7.0 L/100km",
+   "accel": 7.0,
+   "rel": 3,
+   "problems": [
+    "N20 timing-chain guide wear on 2014–2016 220i",
+    "Oil and coolant leaks"
+   ],
+   "pros": [
+    "Fun rear-drive BMW"
+   ],
+   "cons": [
+    "Small rear seats"
+   ],
+   "faults": [
+    {
+     "sign": "Whining or rattle from front of engine (2014–2016 220i, N20)",
+     "cause": "Timing-chain guide wear",
+     "action": "Replace chain and guides before failure",
+     "sev": "red"
+    },
+    {
+     "sign": "Loss of power with whistling or 'reduced engine power' check-engine light",
+     "cause": "Boost leak (cracked intercooler hose), turbo actuator fault, or clogged air filter from dust",
+     "action": "Check/replace air filter more often in dusty conditions; inspect boost hoses; scan codes; change oil on time to protect turbo bearings",
+     "sev": "amber"
+    },
+    {
+     "sign": "Burning-oil smell, drips under engine, low-coolant warning",
+     "cause": "Valve-cover / oil-filter-housing gasket leaks; expansion-tank or water-pump leaks",
+     "action": "Fix leaks early — oil on the belts can cause belt failure; pressure-test cooling system",
+     "sev": "amber"
+    },
+    {
+     "sign": "Temperature gauge rising / red coolant warning in summer traffic",
+     "cause": "Low coolant, leak, radiator blocked with dust/sand, cooling fan or thermostat fault",
+     "action": "Pull over, switch off A/C, stop the engine; never open a hot radiator cap; check coolant once cool; tow if it repeats",
+     "sev": "red"
+    },
+    {
+     "sign": "Check-engine light (amber, steady)",
+     "cause": "Loose fuel cap, oxygen/air-flow sensor, ignition coil or spark plug — many possible causes",
+     "action": "Tighten fuel cap; get the OBD code read soon. If it FLASHES, slow down and stop — active misfire can destroy the catalytic converter",
+     "sev": "amber"
+    }
+   ],
+   "trims": [
+    {
+     "name": "220i / 230i Coupe",
+     "price": 45000,
+     "note": "used price from"
+    },
+    {
+     "name": "M235i / M240i",
+     "price": 80000,
+     "note": ""
+    },
+    {
+     "name": "M2 (F87)",
+     "price": 120000,
+     "note": ""
+    }
+   ]
   }
  ],
  "warningLights": [

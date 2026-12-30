@@ -23,6 +23,12 @@ TRIMS = {
     "bmw-7-series": [("735i", 520, ""), ("740i", 580, ""), ("760i xDrive", 760, "V8")],
     "bmw-x5": [("xDrive40i", 360, "3.0 I6"), ("M60i", 470, "4.4 V8"), ("X5 M Competition", 620, "")],
     "bmw-x7": [("xDrive40i", 500, ""), ("M60i", 620, "")],
+    "bmw-2-series-gran-coupe": [("218 Gran Coupe", 165, "1.5T 156 hp"), ("220 Gran Coupe", 190, "2.0T"), ("M235 xDrive", 265, "2.0T 300 hp AWD")],
+    "bmw-2-series-coupe": [("220i Coupe", 205, "2.0T 184 hp"), ("230i Coupe", 235, "2.0T 245 hp"), ("M240i xDrive", 305, "3.0 I6 374 hp")],
+    "bmw-m2": [("M2", 360, "473 hp, 8AT or 6MT"), ("M2 CS", 450, "")],
+    "bmw-2-series-active-tourer": [("218i Active Tourer", 160, ""), ("220i Active Tourer", 175, "")],
+    "bmw-2-series-gran-coupe-f44-2024": [("218i Gran Coupe", 70, "used price from"), ("220i Gran Coupe", 85, ""), ("M235i xDrive", 130, "")],
+    "bmw-2-series-coupe-f22-2021": [("220i / 230i Coupe", 45, "used price from"), ("M235i / M240i", 80, ""), ("M2 (F87)", 120, "")],
     # ---- Audi ----
     "audi-a6": [("40 TFSI", 260, ""), ("45 TFSI quattro", 295, ""), ("55 TFSI quattro", 345, "3.0 V6")],
     "audi-q7": [("45 TFSI", 330, ""), ("55 TFSI", 380, ""), ("SQ7", 480, "4.0 V8")],

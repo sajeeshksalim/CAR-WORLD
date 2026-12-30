@@ -113,7 +113,7 @@ fun CompareScreen(vm: AppVm, bottomPadding: androidx.compose.foundation.layout.P
                                 textStyle = MaterialTheme.typography.bodyLarge,
                                 colors = TextFieldDefaults.colors(
                                     focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                                    focusedIndicatorColor = accent, unfocusedIndicatorColor = Color.White.copy(alpha = 0.3f),
+                                    focusedIndicatorColor = accent, unfocusedIndicatorColor = Line,
                                     focusedTextColor = TextHigh, unfocusedTextColor = TextHigh, cursorColor = accent,
                                 ),
                             )
@@ -191,7 +191,7 @@ fun CompareScreen(vm: AppVm, bottomPadding: androidx.compose.foundation.layout.P
                     else if (r.best == Best.HIGH) known.max() else known.min()
                     Row(
                         Modifier.fillMaxWidth()
-                            .then(if (i % 2 == 0) Modifier.background(Color.White.copy(alpha = 0.06f)) else Modifier)
+                            .then(if (i % 2 == 0) Modifier.background(Line.copy(alpha = Line.alpha * 0.6f)) else Modifier)
                             .padding(vertical = 8.dp),
                     ) {
                         Text(

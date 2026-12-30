@@ -128,7 +128,7 @@ fun SearchScreen(db: CarDb, f: FilterState, bottomPadding: PaddingValues, onCar:
                         onValueChange = { r -> f.priceFrom = r.start.roundToInt(); f.priceTo = r.endInclusive.roundToInt() },
                         valueRange = 0f..PRICE_STEPS.lastIndex.toFloat(),
                         steps = PRICE_STEPS.size - 2,
-                        colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent, inactiveTrackColor = Color.White.copy(alpha = 0.25f)),
+                        colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent, inactiveTrackColor = Line),
                     )
                     FilterLabel("Fuel")
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

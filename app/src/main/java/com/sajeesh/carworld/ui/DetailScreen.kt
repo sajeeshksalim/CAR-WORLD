@@ -154,7 +154,7 @@ fun DetailScreen(
                                 style = MaterialTheme.typography.titleSmall, color = LocalAccent.current,
                             )
                         }
-                        if (i < car.trims.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+                        if (i < car.trims.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(Line))
                     }
                 }
             }
@@ -236,9 +236,9 @@ fun ActionButton(text: String, icon: ImageVector, modifier: Modifier = Modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        Icon(icon, null, tint = Color(0xFF15151F), modifier = Modifier.size(20.dp))
+        Icon(icon, null, tint = OnAccent, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.labelLarge, color = Color(0xFF15151F), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.labelLarge, color = OnAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

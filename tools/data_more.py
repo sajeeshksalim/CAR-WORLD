@@ -164,3 +164,24 @@ U("infiniti", "QX60 (1st gen)", "2014–2020", 2020, "SUV", (35, 75), "Petrol", 
   faults=[F("Shudder at low speed, whining", "CVT torque-converter judder", "CVT software update and fluid change; check extended warranty", "red")])
 U("infiniti", "QX70", "2009–2017", 2017, "SUV", (30, 65), "Petrol", "3.7L V6", 3.7, 325, 360, "7-speed auto", "AWD", 5, "12.0 L/100km", 6.8, 4,
   "Thirsty", "Sporty, reliable V6", "Old tech")
+
+# ================= BMW 2 SERIES =================
+B3 = F("Vibration at idle or rough idle, sometimes with check-engine light (1.5L 3-cylinder)",
+       "3-cylinder engines vibrate more by nature; worn engine mounts or a failing ignition coil make it worse",
+       "Check engine mounts and ignition coils; idle vibration with no warning light is usually normal for this engine")
+C("bmw", "2 Series Gran Coupe", "Sedan", (165, 265), "Petrol", "1.5L turbo 3-cyl (218) / 2.0L turbo (M235)", 1.5, 156, 230, "7-speed DCT", "FWD/AWD", 5, "6.2 L/100km", 8.7, 3,
+  "Dual-clutch can be jerky in slow traffic|Firm ride on M Sport wheels",
+  "Premium cabin with BMW curved screen|Economical 218 engine|Fast M235 version", "Tight rear headroom|Not rear-wheel drive like bigger BMWs",
+  faults=[B3])
+C("bmw", "2 Series Coupe", "Coupe", (205, 305), "Petrol", "2.0L turbo 4-cyl / 3.0L turbo inline-6 (M240i)", 2.0, 184, 300, "8-speed auto", "RWD/AWD", 4, "7.0 L/100km", 7.5, 4,
+  "Small rear seats and boot", "Rear-wheel-drive fun|Proven B48/B58 engines", "Two-door practicality")
+C("bmw", "M2", "Coupe", (360, 395), "Petrol", "3.0L twin-turbo inline-6", 3.0, 473, 600, "8-speed auto / 6MT", "RWD", 4, "10.2 L/100km", 4.1, 4,
+  "Very firm ride; costly tyres and brakes", "Pure M-car performance", "Heavy for its size")
+C("bmw", "2 Series Active Tourer", "Van/MPV", (160, 195), "Petrol", "1.5L turbo 3-cyl", 1.5, 156, 230, "7-speed DCT", "FWD", 5, "6.3 L/100km", 8.9, 3,
+  "Dual-clutch low-speed jerks", "Practical tall family hatch", "Not officially sold in KSA", ksa=False, faults=[B3])
+U("bmw", "2 Series Gran Coupe (F44)", "2020–2024", 2024, "Sedan", (70, 160), "Petrol", "1.5L turbo 3-cyl / 2.0L turbo", 1.5, 140, 220, "7-speed DCT / 8AT", "FWD/AWD", 5, "6.0 L/100km", 9.0, 3,
+  "Dual-clutch jerky at low speed on 218i|Oil leaks as cars age", "Premium small sedan", "Tight rear",
+  faults=[B3])
+U("bmw", "2 Series Coupe (F22)", "2014–2021", 2021, "Coupe", (45, 120), "Petrol", "2.0L turbo (N20/B48) / 3.0L turbo (M240i)", 2.0, 184, 270, "8-speed auto", "RWD", 4, "7.0 L/100km", 7.0, 3,
+  "N20 timing-chain guide wear on 2014–2016 220i|Oil and coolant leaks", "Fun rear-drive BMW", "Small rear seats",
+  faults=[F("Whining or rattle from front of engine (2014–2016 220i, N20)", "Timing-chain guide wear", "Replace chain and guides before failure", "red")])

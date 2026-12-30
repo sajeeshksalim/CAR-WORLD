@@ -11,8 +11,8 @@ import data_japan_korea, data_usa, data_europe, data_china_india, data_discontin
 from faults import faults_for, WARNING_LIGHTS
 from trims import TRIMS
 
-VERSION = 3
-UPDATED = "2026-12-16"
+VERSION = 4
+UPDATED = "2026-12-30"
 
 ids = [c["id"] for c in common.CARS]
 dupes = {i for i in ids if ids.count(i) > 1}

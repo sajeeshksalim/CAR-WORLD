@@ -130,11 +130,11 @@ fun Monogram(text: String, size: Int = 52) {
     Box(
         Modifier.size(size.dp)
             .background(Brush.linearGradient(listOf(a.copy(alpha = 0.95f), b.copy(alpha = 0.85f))), CircleShape)
-            .border(1.5.dp, Color.White.copy(alpha = 0.6f), CircleShape),
+            .border(1.5.dp, LocalPalette.current.edgeLight, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         val letters = text.split(" ", "-").filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1) }.uppercase()
-        Text(letters, fontSize = (size * 0.36).sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF15151F))
+        Text(letters, fontSize = (size * 0.36).sp, fontWeight = FontWeight.ExtraBold, color = OnAccent)
     }
 }
 
@@ -167,12 +167,12 @@ fun GlassChip(text: String, selected: Boolean, onClick: () -> Unit, icon: ImageV
     val shape = RoundedCornerShape(50)
     Row(
         Modifier
-            .then(if (selected) Modifier.background(a.copy(alpha = 0.9f), shape).border(1.dp, Color.White.copy(alpha = 0.7f), shape) else Modifier.glass(shape))
+            .then(if (selected) Modifier.background(a.copy(alpha = 0.9f), shape) else Modifier.glass(shape))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val fg = if (selected) Color(0xFF15151F) else TextHigh
+        val fg = if (selected) OnAccent else TextHigh
         if (icon != null) {
             Icon(icon, null, tint = fg, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
         }
@@ -227,7 +227,7 @@ fun CarRow(db: CarDb, car: Car, showBrand: Boolean = true, onClick: () -> Unit) 
                     Icon(
                         if (inList) Icons.Filled.Check else Icons.Filled.CompareArrows,
                         if (inList) "Remove from compare" else "Add to compare",
-                        tint = if (inList) Color(0xFF15151F) else TextHigh, modifier = Modifier.size(20.dp),
+                        tint = if (inList) OnAccent else TextHigh, modifier = Modifier.size(20.dp),
                     )
                 }
             }
